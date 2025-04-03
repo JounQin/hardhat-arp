@@ -3,22 +3,22 @@ import { task } from "hardhat/config";
 import "@nomiclabs/hardhat-ethers";
 import {exec} from "child_process";
 import { spawn } from "child_process";
-import clc from "cli-color";
+import chalk from "chalk";
 
 export const RunBundler = (hre:HardhatRuntimeEnvironment) => {
     return new Promise((resolve, reject) => {
         const child = spawn('sh', ['-c', `cd ${__dirname}/../../src/bundler && yarn && yarn preprocess && yarn hardhat-deploy --network localhost && yarn run bundler --unsafe`]);
-        console.log(clc.whiteBright.bgGreen(`Bundler is starting...`));
+        console.log(chalk.whiteBright.bgGreen(`Bundler is starting...`));
         child.stdout.on('data', (data) => {
-            console.log(clc.whiteBright.bgGreen(`STDOUT`));
+            console.log(chalk.whiteBright.bgGreen(`STDOUT`));
             console.log(`${data}`);
             if(data.includes('running on http://localhost:3000/rpc')){
-                console.log(clc.bgGreen.whiteBright.bold(`Bundler is running on http://localhost:3000/rpc`));
+                console.log(chalk.bgGreen.whiteBright.bold(`Bundler is running on http://localhost:3000/rpc`));
             }
         });
 
         child.stderr.on('data', (data) => {
-            console.log(clc.whiteBright.bgRed(`STDERR`))
+            console.log(chalk.whiteBright.bgRed(`STDERR`))
             console.error(`${data}`);
         });
 

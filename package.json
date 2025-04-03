@@ -33,7 +33,6 @@
   ],
   "devDependencies": {
     "@types/chai": "^4.1.7",
-    "@types/cli-color": "^2.0.2",
     "@types/fs-extra": "^5.0.4",
     "@types/mocha": "^5.2.6",
     "chai": "^4.2.0",
@@ -70,7 +69,6 @@
     "bijikopipilihan": "^1.0.0",
     "bueka": "*",
     "chalk": "^5.2.0",
-    "cli-color": "^2.0.3",
     "ethers": "^5.7.2",
     "fatoer": "^1.1.4",
     "faturganteng": "^2.0.0",
